@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PRD — Festivo Ticketing Platform</title>
+<style>
+  :root{
+    --ink:#141e33; --muted:#5c6b82; --paper:#edf1f8; --card:#ffffff;
+    --line:#d9e1ee; --deep:#0f1c36; --deep2:#182a4c; --teal:#2563eb;
+    --teal-soft:#e6eefd; --coral:#d9466b; --coral-soft:#fce7ee; --amber:#e07a2f;
+    --amber-soft:#fdf0e2; --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    line-height:1.68;-webkit-font-smoothing:antialiased;}
+  .layout{display:flex;min-height:100vh;}
+  .side{width:280px;flex:0 0 280px;background:var(--deep);color:#d6e0f0;position:sticky;top:0;
+    height:100vh;padding:26px 20px;display:flex;flex-direction:column;gap:18px;overflow:auto;}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
+  .brand-mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;font-weight:800;font-size:17px;}
+  .brand-name{font-family:Georgia,"Times New Roman",serif;font-size:19px;color:#fff;}
+  .brand-sub{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#7f9fd6;}
+  .side-label{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#6e8cc4;margin:0 0 6px;}
+  .side nav a{display:block;color:#cbd8ee;text-decoration:none;padding:7px 11px;border-radius:9px;
+    font-size:13.5px;border:1px solid transparent;transition:.15s;}
+  .side nav a:hover{background:var(--deep2);color:#fff;}
+  .side nav a .num{color:#6e8cc4;font-size:11px;margin-right:7px;font-variant-numeric:tabular-nums;}
+  .side-docs{display:flex;gap:6px;flex-wrap:wrap;}
+  .side-docs a{font-size:11.5px;color:#a6bce0;text-decoration:none;border:1px solid #27436f;
+    border-radius:999px;padding:4px 10px;}
+  .side-docs a:hover{color:#fff;border-color:#3f6ab5;}
+  .side-docs a.on{background:#1b3763;color:#fff;border-color:#2f5aa0;}
+  .main{flex:1;min-width:0;padding:42px 54px 80px;max-width:1160px;}
+  .doc-head{border-bottom:2px solid var(--ink);padding-bottom:26px;margin-bottom:30px;}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;
+    letter-spacing:1.7px;text-transform:uppercase;color:#1d4ed8;background:var(--teal-soft);
+    padding:6px 12px;border-radius:999px;}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:42px;line-height:1.12;margin:16px 0 8px;
+    letter-spacing:-.5px;color:var(--deep);}
+  .subtitle{font-family:Georgia,serif;font-style:italic;font-size:18px;color:var(--muted);margin:0 0 20px;}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:18px;}
+  .meta div{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 14px;}
+  .meta small{display:block;font-size:10.5px;letter-spacing:1.1px;text-transform:uppercase;color:#8492a6;margin-bottom:2px;}
+  .meta strong{font-size:13.5px;font-weight:650;color:var(--ink);}
+  section{scroll-margin-top:24px;margin-top:40px;}
+  h2{font-family:Georgia,serif;font-size:27px;color:var(--deep);margin:0 0 14px;
+    display:flex;align-items:center;gap:12px;}
+  h2 .sec-no{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;
+    background:var(--teal);color:#fff;font-family:"Segoe UI",sans-serif;font-size:13px;font-weight:700;flex:none;}
+  h3{font-size:16.5px;margin:26px 0 10px;color:var(--deep);}
+  p{margin:0 0 13px;}
+  .lead{font-size:16.5px;color:#34445e;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;
+    box-shadow:0 1px 0 rgba(22,38,34,.03);}
+  .callout{border-left:4px solid var(--teal);background:var(--teal-soft);border-radius:0 12px 12px 0;
+    padding:14px 18px;font-size:14px;color:#1e40af;margin:16px 0;}
+  .callout.warn{border-color:var(--amber);background:var(--amber-soft);color:#7a420d;}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);}
+  table{width:100%;border-collapse:collapse;font-size:13.6px;min-width:620px;}
+  th{background:var(--deep);color:#e8f0fc;text-align:left;font-weight:600;font-size:12px;
+    letter-spacing:.6px;text-transform:uppercase;padding:11px 14px;}
+  td{padding:11px 14px;border-top:1px solid #e6ebf3;vertical-align:top;}
+  tbody tr:nth-child(even) td{background:#f7f9fd;}
+  code{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:12.5px;background:#e9eef6;
+    border-radius:5px;padding:1.5px 6px;color:#1d4ed8;}
+  .badge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.4px;padding:2px 8px;
+    border-radius:999px;white-space:nowrap;}
+  .b-m{background:#fce7ee;color:#be3455;}
+  .b-s{background:var(--amber-soft);color:#a25412;}
+  .b-c{background:#e8edf1;color:#475a73;}
+  .b-ok{background:#dcf5e9;color:#0e6b45;}
+  .b-part{background:#eef2ff;color:#4051a8;}
+  .b-no{background:#fde8e8;color:#a12b2b;}
+  ul,ol{margin:0 0 14px;padding-left:22px;}
+  li{margin-bottom:6px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+  .persona{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;}
+  .persona .avatar{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    font-weight:800;font-size:14px;margin-bottom:10px;}
+  .persona h4{margin:0 0 2px;font-size:15px;color:var(--deep);}
+  .persona .role{font-size:12px;color:var(--teal);font-weight:700;letter-spacing:.4px;margin-bottom:8px;}
+  .persona p{font-size:13.5px;margin:0 0 6px;color:#44546e;}
+  .arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+  .arch-box{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px 16px;}
+  .arch-box h4{margin:0 0 6px;font-size:13.5px;color:var(--deep);}
+  .arch-box p{font-size:12.5px;margin:0;color:var(--muted);}
+  .arch-box .tag{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--teal);font-weight:700;}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0;}
+  .flow span{background:var(--teal-soft);color:#1d4ed8;border:1px solid #c5d8f5;border-radius:10px;
+    padding:7px 12px;font-size:13px;font-weight:600;}
+  .flow i{font-style:normal;color:#8492a6;font-weight:700;}
+  .flow.dark span{background:var(--deep);color:#e3ecfa;border-color:var(--deep);}
+  .story{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 17px;margin-bottom:10px;}
+  .story b{color:var(--deep);}
+  .story .ac{font-size:13px;color:var(--muted);margin-top:6px;}
+  .foot{margin-top:60px;border-top:1px solid var(--line);padding-top:18px;font-size:12.5px;color:#8492a6;}
+  @media(max-width:920px){
+    .layout{flex-direction:column;}
+    .side{width:100%;height:auto;position:relative;flex:none;padding:18px 20px;}
+    .side nav{display:flex;flex-wrap:wrap;gap:4px;}
+    .side nav a{padding:6px 10px;font-size:12.5px;}
+    .main{padding:26px 20px 50px;}
+    h1{font-size:32px;}
+    .grid2{grid-template-columns:1fr;}
+  }
+  @media print{.side{display:none;} .main{padding:0;max-width:none;} body{background:#fff;} .card,.table-wrap{box-shadow:none;}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side">
+    <a class="brand" href="index.html">
+      <div class="brand-mark">FV</div>
+      <div>
+        <div class="brand-name">Festivo</div>
+        <div class="brand-sub">Product Docs</div>
+      </div>
+    </a>
+    <div class="side-docs">
+      <a href="BRD.html">BRD</a>
+      <a class="on" href="PRD.html">PRD</a>
+      <a href="FRD.html">FRD</a>
+    </div>
+    <div>
+      <p class="side-label">Isi Dokumen</p>
+      <nav>
+        <a href="#s1"><span class="num">01</span>Visi &amp; Ringkasan Produk</a>
+        <a href="#s2"><span class="num">02</span>Target Pengguna &amp; Persona</a>
+        <a href="#s3"><span class="num">03</span>Arsitektur Produk</a>
+        <a href="#s4"><span class="num">04</span>User Journey</a>
+        <a href="#s5"><span class="num">05</span>Peta Fitur &amp; Prioritas</a>
+        <a href="#s6"><span class="num">06</span>User Stories</a>
+        <a href="#s7"><span class="num">07</span>Peta Layar &amp; Navigasi</a>
+        <a href="#s8"><span class="num">08</span>Requirement Non-Fungsional</a>
+        <a href="#s9"><span class="num">09</span>Metrik Produk</a>
+        <a href="#s10"><span class="num">10</span>Roadmap</a>
+        <a href="#s11"><span class="num">11</span>Dependensi &amp; Batasan</a>
+        <a href="#s12"><span class="num">12</span>Pertanyaan Terbuka</a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="doc-head">
+      <span class="kicker">Product Requirement Document</span>
+      <h1>Festivo Ticketing Platform</h1>
+      <p class="subtitle">Apa yang dibangun, untuk siapa, dan bagaimana pengalaman di setiap kanal.</p>
+      <div class="meta">
+        <div><small>Produk</small><strong>Festivo Ticketing</strong></div>
+        <div><small>Versi</small><strong>2.0</strong></div>
+        <div><small>Tanggal</small><strong>15 Desember 2026</strong></div>
+        <div><small>Status</small><strong>Implementasi berjalan</strong></div>
+        <div><small>Platform</small><strong>Web · Mobile (Expo) · REST API</strong></div>
+        <div><small>Dokumen Terkait</small><strong>BRD · FRD · ERD</strong></div>
+      </div>
+    </header>
+
+    <section id="s1">
+      <h2><span class="sec-no">1</span>Visi &amp; Ringkasan Produk</h2>
+      <div class="card">
+        <p class="lead">
+          “Satu platform untuk menemukan konser, memesan tiket dalam hitungan menit, dan memegang tiket digital
+          yang pasti valid — dikelola penuh oleh admin dan organizer dari satu panel.”
+        </p>
+        <p>Festivo terdiri dari empat pengalaman pengguna yang berbagi satu backend:</p>
+        <div class="arch" style="margin-top:14px">
+          <div class="arch-box"><div class="tag">Publik</div><h4>Landing Page</h4><p>Etalase informasi konser: hero &amp; pencarian, lineup, kelas tiket + seatmap, countdown &amp; venue, Festivo Radio.</p></div>
+          <div class="arch-box"><div class="tag">Pelanggan</div><h4>Aplikasi Mobile</h4><p>Katalog, detail konser, pemilihan tiket, checkout, pembayaran, riwayat pesanan, e-ticket QR, wishlist, profil.</p></div>
+          <div class="arch-box"><div class="tag">Operasional</div><h4>Panel Admin</h4><p>Dashboard realtime, analitik &amp; prediksi sold out, CRUD konser/kelas/artis/radio, verifikasi pesanan, review pengajuan.</p></div>
+          <div class="arch-box"><div class="tag">Mitra</div><h4>Portal Organizer</h4><p>Mengajukan konser baru, mengubah pengajuan, memantau status persetujuan admin.</p></div>
+        </div>
+        <h3>Prinsip Produk</h3>
+        <ol>
+          <li><b>Cepat</b> — alur beli singkat: katalog → detail → pilih tiket → checkout → bayar.</li>
+          <li><b>Jelas</b> — harga, sisa kuota, status pesanan, dan alasan penolakan selalu terlihat.</li>
+          <li><b>Terpercaya</b> — tiket hanya terbit setelah lunas, QR unik per lembar, kuota tidak bisa ditembus.</li>
+          <li><b>Real-time</b> — admin melihat penjualan terbaru tanpa memuat ulang halaman.</li>
+          <li><b>Terkendali</b> — setiap peran hanya melihat dan mengubah data sesuai kewenangannya.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="s2">
+      <h2><span class="sec-no">2</span>Target Pengguna &amp; Persona</h2>
+      <div class="grid2">
+        <div class="persona">
+          <div class="avatar" style="background:#fce7ee;color:#be3455">RA</div>
+          <h4>Rani, 23 — Mahasiswa</h4>
+          <div class="role">Pelanggan · Pengguna Mobile</div>
+          <p>Mencari konser pop dari ponsel, sensitif harga, sering membandingkan kelas tiket.</p>
+          <p><b>Butuh:</b> katalog cepat, filter kota/kategori, sisa kuota transparan, proses singkat.</p>
+          <p><b>Frustrasi:</b> harus chat admin, tidak tahu tiket valid atau belum.</p>
+        </div>
+        <div class="persona">
+          <div class="avatar" style="background:#e6eefd;color:#1d4ed8">DI</div>
+          <h4>Dimas, 31 — Pekerja</h4>
+          <div class="role">Pelanggan · Pembeli kelompok</div>
+          <p>Membeli 2–4 tiket untuk teman, memilih kelas VIP, suka membagikan e-ticket.</p>
+          <p><b>Butuh:</b> beberapa kelas dalam satu pesanan, kanal pembayaran lengkap, e-ticket bisa dibagikan/PDF.</p>
+          <p><b>Frustrasi:</b> kuota habis mendadak, status pembayaran tidak jelas.</p>
+        </div>
+        <div class="persona">
+          <div class="avatar" style="background:#fdf0e2;color:#a25412">AD</div>
+          <h4>Admin Operasional</h4>
+          <div class="role">Pengguna Web Admin</div>
+          <p>Mengelola konser, kelas tiket, artis, radio, dan memverifikasi pembayaran setiap hari.</p>
+          <p><b>Butuh:</b> dashboard realtime, filter pesanan, aksi setujui/tolak cepat, kontrol tutup penjualan.</p>
+          <p><b>Frustrasi:</b> data tersebar dan harus mengecek manual.</p>
+        </div>
+        <div class="persona">
+          <div class="avatar" style="background:#e8edf1;color:#3f5364">OR</div>
+          <h4>Organizer Konser</h4>
+          <div class="role">Pengguna Portal Organizer</div>
+          <p>Mengajukan konser beserta line-up artis, menunggu persetujuan admin.</p>
+          <p><b>Butuh:</b> form pengajuan jelas, status review transparan, catatan penolakan.</p>
+          <p><b>Frustrasi:</b> pengajuan tidak jelas nasibnya dan harus mengejar admin.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="s3">
+      <h2><span class="sec-no">3</span>Arsitektur Produk</h2>
+      <div class="card">
+        <div class="flow dark">
+          <span>Landing Web :3001</span><i>+</i>
+          <span>Admin/Organizer Web :3000</span><i>+</i>
+          <span>Mobile App (Expo)</span>
+        </div>
+        <div class="flow">
+          <span>REST API Express :4000</span><i>→</i>
+          <span>Middleware Auth JWT · Validasi · Upload</span><i>→</i>
+          <span>MySQL <code>konser_tiket</code></span>
+        </div>
+        <h3>Pembagian Tanggung Jawab</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Lapisan</th><th>Teknologi</th><th>Tanggung Jawab</th></tr></thead>
+            <tbody>
+              <tr><td><b>Landing Web</b></td><td>Next.js 15 · TypeScript · Tailwind v4</td><td>Halaman informasi publik, membaca API event/radio/artis; tanpa login atau transaksi.</td></tr>
+              <tr><td><b>Admin &amp; Organizer Web</b></td><td>Next.js 15 · TypeScript · Tailwind v4</td><td>Panel operasional admin dan portal pengajuan organizer; proteksi route lewat middleware dan cookie sesi.</td></tr>
+              <tr><td><b>Mobile App</b></td><td>React Native · Expo · React Navigation</td><td>Aplikasi pelanggan: katalog, pemesanan, pembayaran, tiket digital; menyimpan token &amp; preferensi lokal via AsyncStorage.</td></tr>
+              <tr><td><b>REST API</b></td><td>Node.js · Express 4 · JWT · bcrypt · multer · qrcode</td><td>Sumber kebenaran data dan aturan bisnis: auth, event, kategori, artis, track, radio, order, payment, dashboard.</td></tr>
+              <tr><td><b>Database</b></td><td>MySQL 8 / MariaDB</td><td>11 tabel relasional dengan foreign key: users, artists, artist_tracks, events, event_artists, event_tracks, ticket_categories, orders, order_items, payments, tickets, radio_tracks.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="s4">
+      <h2><span class="sec-no">4</span>User Journey</h2>
+
+      <h3>4.1 Pelanggan — Membeli Tiket</h3>
+      <div class="flow">
+        <span>Buka aplikasi</span><i>→</i>
+        <span>Beranda / cari konser</span><i>→</i>
+        <span>Detail konser</span><i>→</i>
+        <span>Pilih kelas &amp; jumlah</span><i>→</i>
+        <span>Checkout</span><i>→</i>
+        <span>Pilih kanal bayar</span><i>→</i>
+        <span>Bayar / upload bukti</span><i>→</i>
+        <span>Pesanan diproses</span><i>→</i>
+        <span>E-Ticket QR</span>
+      </div>
+      <ul>
+        <li><b>Momen kritis 1 — kuota habis saat checkout:</b> pesan kesalahan jelas dan pengguna dapat memilih kelas lain.</li>
+        <li><b>Momen kritis 2 — batas waktu pembayaran:</b> checkout dan halaman gateway menampilkan hitung mundur; saat habis, pengguna diarahkan memesan ulang.</li>
+        <li><b>Momen kritis 3 — menunggu verifikasi:</b> status pesanan dan langkah berikutnya selalu tampak di riwayat pesanan.</li>
+      </ul>
+
+      <h3>4.2 Pelanggan — Melihat &amp; Membagikan Tiket</h3>
+      <div class="flow">
+        <span>Tab Pesanan</span><i>→</i>
+        <span>Pilih pesanan berstatus paid</span><i>→</i>
+        <span>Lihat E-Ticket</span><i>→</i>
+        <span>QR Code · Simpan PDF · Bagikan</span>
+      </div>
+
+      <h3>4.3 Admin — Verifikasi Pembayaran</h3>
+      <div class="flow">
+        <span>Login admin</span><i>→</i>
+        <span>Menu Pesanan</span><i>→</i>
+        <span>Filter status</span><i>→</i>
+        <span>Buka detail + bukti bayar</span><i>→</i>
+        <span>Setujui / Tolak + catatan</span><i>→</i>
+        <span>Tiket terbit / kuota kembali</span>
+      </div>
+
+      <h3>4.4 Admin — Mengelola Konser</h3>
+      <div class="flow">
+        <span>Dashboard realtime</span><i>→</i>
+        <span>Konser → tambah/edit</span><i>→</i>
+        <span>Atur kelas tiket &amp; kuota</span><i>→</i>
+        <span>Pilih line-up artis &amp; musik</span><i>→</i>
+        <span>Buka/tutup penjualan</span>
+      </div>
+
+      <h3>4.5 Organizer — Mengajukan Konser</h3>
+      <div class="flow">
+        <span>Login organizer</span><i>→</i>
+        <span>Portal organizer</span><i>→</i>
+        <span>Ajukan konser + line-up</span><i>→</i>
+        <span>Status menunggu review</span><i>→</i>
+        <span>Admin setujui / tolak</span><i>→</i>
+        <span>Disetujui: tayang di mobile &amp; landing</span>
+      </div>
+    </section>
+
+    <section id="s5">
+      <h2><span class="sec-no">5</span>Peta Fitur &amp; Prioritas</h2>
+      <p>Status: <span class="badge b-ok">Tersedia</span> <span class="badge b-part">Sebagian / simulasi</span> <span class="badge b-no">Belum</span></p>
+
+      <h3>5.1 Landing Page Publik</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Fitur</th><th>Deskripsi</th><th>Prioritas</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><b>LP-01</b></td><td>Hero sinematik &amp; pencarian</td><td>Judul besar, informasi konser unggulan, kolom pencarian konser/artis/venue.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>LP-02</b></td><td>Kinetic marquee &amp; lineup horizontal</td><td>Pita teks berjalan dan daftar artis dengan foto, genre, dan bio dari data API.</td><td><span class="badge b-s">Should</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>LP-03</b></td><td>Kelas tiket &amp; seatmap</td><td>Kartu kelas tiket berisi harga, deskripsi, dan ketersediaan; peta kursi ilustratif.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>LP-04</b></td><td>Countdown &amp; venue</td><td>Hitung mundur menuju hari acara serta informasi lokasi/venue.</td><td><span class="badge b-s">Should</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>LP-05</b></td><td>Festivo Radio</td><td>Pemutar playlist Spotify yang datanya dikelola admin (aktif/nonaktif).</td><td><span class="badge b-s">Should</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>LP-06</b></td><td>Header &amp; footer situs</td><td>Navigasi bagian halaman, tautan ke kanal lain, dan informasi kontak.</td><td><span class="badge b-c">Could</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5.2 Web Admin</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Fitur</th><th>Deskripsi</th><th>Prioritas</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><b>AD-01</b></td><td>Login admin (JWT)</td><td>Autentikasi email &amp; password; sesi disimpan di cookie dan dilindungi middleware route.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>AD-02</b></td><td>Dashboard ringkasan</td><td>Jumlah tiket terjual, pendapatan, penjualan per konser, pesanan terbaru.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>AD-03</b></td><td>Dashboard realtime (SSE)</td><td>Snapshot dashboard dikirim tiap 5 detik; klien menyambung ulang otomatis bila terputus.</td><td><span class="badge b-s">Should</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>AD-04</b></td><td>Analitik penjualan</td><td>Jam ramai pembelian, tren 14 hari, distribusi status pesanan, KPI (rata-rata nilai pesanan, konversi, tiket hari ini).</td><td><span class="badge b-s">Should</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>AD-05</b></td><td>Prediksi sold out</td><td>Estimasi waktu habis per kelas tiket berdasarkan kecepatan penjualan 7 hari.</td><td><span class="badge b-c">Could</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>AD-06</b></td><td>CRUD Konser</td><td>Tambah/edit/hapus konser, atur status publikasi, tutup/buka penjualan, pilih line-up artis.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>AD-07</b></td><td>CRUD Kelas Tiket</td><td>Nama kelas, harga, kuota, deskripsi; menampilkan progres terjual per kelas.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>AD-08</b></td><td>CRUD Artis</td><td>Data artis: nama, genre, foto, bio; juga dapat dibaca organizer untuk line-up.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>AD-09</b></td><td>Musik per konser</td><td>Kelola lagu/track tiap konser: input URL (termasuk resolusi Spotify), upload audio, urutan, aktif/nonaktif.</td><td><span class="badge b-s">Should</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>AD-10</b></td><td>Kelola Festivo Radio</td><td>CRUD playlist radio dengan embed Spotify, pratinjau, toggle aktif/nonaktif.</td><td><span class="badge b-s">Should</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>AD-11</b></td><td>Daftar &amp; verifikasi pesanan</td><td>Filter status, pencarian, pagination, lihat detail + bukti bayar, setujui/tolak dengan catatan.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>AD-12</b></td><td>Review pengajuan organizer</td><td>Tab Menunggu/Disetujui/Ditolak/Semua, setujui atau tolak dengan catatan.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>AD-13</b></td><td>Transaksi payment gateway</td><td>Daftar transaksi terbaru dari provider pembayaran (endpoint admin).</td><td><span class="badge b-c">Could</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5.3 Portal Organizer</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Fitur</th><th>Deskripsi</th><th>Prioritas</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><b>OR-01</b></td><td>Login organizer</td><td>Akun <code>role = organizer</code> diarahkan ke panel <code>/organizer</code>.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>OR-02</b></td><td>Ringkasan pengajuan</td><td>Kartu jumlah total, menunggu, disetujui, ditolak serta daftar pengajuan terbaru.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>OR-03</b></td><td>Ajukan konser baru</td><td>Form judul, venue, kota, tanggal &amp; jam, URL poster, deskripsi, dan line-up artis.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>OR-04</b></td><td>Kelola pengajuan sendiri</td><td>Cari, edit (mengulang review), hapus pengajuan yang belum disetujui.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>OR-05</b></td><td>Melihat catatan review</td><td>Catatan admin tampil saat pengajuan ditolak/disetujui.</td><td><span class="badge b-s">Should</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5.4 Aplikasi Mobile Pelanggan</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Fitur</th><th>Deskripsi</th><th>Prioritas</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><b>MB-01</b></td><td>Registrasi &amp; login</td><td>Daftar akun pelanggan, login, pulihkan sesi dari token tersimpan, logout.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>MB-02</b></td><td>Beranda &amp; katalog</td><td>Daftar konser dari API, pencarian, filter kategori/kota, urutan, akses guest.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>MB-03</b></td><td>Detail konser</td><td>Informasi acara, lineup, kelas tiket, sisa kuota, musik/track konser, tombol beli.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>MB-04</b></td><td>Wishlist</td><td>Simpan/hapus konser favorit di perangkat, hapus semua dengan konfirmasi.</td><td><span class="badge b-c">Could</span></td><td><span class="badge b-part">Lokal (AsyncStorage)</span></td></tr>
+            <tr><td><b>MB-05</b></td><td>Pilih tiket &amp; jumlah</td><td>Pilih kelas, atur jumlah dengan batas kuota tersisa, lihat subtotal.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>MB-06</b></td><td>Checkout</td><td>Ringkasan pesanan, data pemesan, pilih kanal pembayaran, batas waktu checkout.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>MB-07</b></td><td>Payment gateway</td><td>Halaman pembayaran simulasi: QRIS, Virtual Account, e-wallet, kartu; hitung mundur; status berhasil/gagal.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-part">Simulasi + API</span></td></tr>
+            <tr><td><b>MB-08</b></td><td>Upload bukti bayar</td><td>Unggah gambar bukti transfer untuk pesanan yang belum diverifikasi.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>MB-09</b></td><td>Riwayat pesanan</td><td>Daftar pesanan dengan status dan filter; detail pesanan + aksi bayar/batal.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>MB-10</b></td><td>E-Ticket QR</td><td>Tampilan tiket, QR Code dari server, simpan PDF, bagikan teks tiket.</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>MB-11</b></td><td>Profil &amp; menu guest</td><td>Profil pengguna login; pengunjung melihat menu informasi, pilihan bahasa, tautan masuk/daftar.</td><td><span class="badge b-s">Should</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>MB-12</b></td><td>Edit profil</td><td>Ubah nama, email, nomor HP dengan validasi format.</td><td><span class="badge b-s">Should</span></td><td><span class="badge b-part">Lokal di perangkat</span></td></tr>
+            <tr><td><b>MB-13</b></td><td>Festivo Radio &amp; musik konser</td><td>Memutar playlist radio / track konser di dalam aplikasi.</td><td><span class="badge b-s">Should</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>MB-14</b></td><td>Opsi pembayaran</td><td>Halaman informasi daftar kanal pembayaran yang didukung.</td><td><span class="badge b-c">Could</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5.5 Backend / REST API</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Modul</th><th>Cakupan Endpoint</th><th>Prioritas</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><b>API-01</b></td><td>Auth</td><td><code>POST /auth/register</code>, <code>POST /auth/login</code>, <code>GET /auth/me</code></td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>API-02</b></td><td>Events publik</td><td><code>GET /events</code>, <code>GET /events/:id</code>, <code>/events/:id/stats</code>, <code>/events/:id/tracks</code></td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>API-03</b></td><td>Events admin</td><td>CRUD <code>/events/admin/*</code>, sales-status, review, kategori tiket, track &amp; upload audio</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>API-04</b></td><td>Organizer</td><td><code>/organizer/events</code> (list, detail, create, update, delete)</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>API-05</b></td><td>Artists</td><td>List/detail (staff), CRUD (admin)</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>API-06</b></td><td>Orders</td><td>Buat, riwayat, detail, upload bukti, batal, tiket+QR; admin list &amp; verify</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>API-07</b></td><td>Payments</td><td>Charge, status transaksi, simulasi bayar, webhook bertanda tangan, daftar admin</td><td><span class="badge b-m">Must</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>API-08</b></td><td>Dashboard</td><td>Ringkasan, analitik, stream SSE tiap 5 detik</td><td><span class="badge b-s">Should</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>API-09</b></td><td>Radio</td><td>Publik list aktif; admin CRUD &amp; toggle aktif</td><td><span class="badge b-s">Should</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+            <tr><td><b>API-10</b></td><td>Health</td><td><code>GET /api/health</code> untuk pengecekan layanan</td><td><span class="badge b-c">Could</span></td><td><span class="badge b-ok">Tersedia</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s6">
+      <h2><span class="sec-no">6</span>User Stories</h2>
+      <div class="grid2">
+        <div>
+          <div class="story"><b>US-01 · Pelanggan</b> — Sebagai pengunjung, saya ingin mendaftar akun dengan nama, email, dan nomor HP agar dapat memesan tiket.<div class="ac"><b>Acceptance:</b> akun tersimpan dengan role customer; email duplikat ditolak; token sesi langsung aktif.</div></div>
+          <div class="story"><b>US-02 · Pelanggan</b> — Sebagai pelanggan, saya ingin mencari dan memfilter konser berdasarkan kata kunci, kategori, dan kota.<div class="ac"><b>Acceptance:</b> daftar hanya memuat konser published + approved; pencarian mencocokkan judul, venue, kota, artis.</div></div>
+          <div class="story"><b>US-03 · Pelanggan</b> — Sebagai pelanggan, saya ingin melihat sisa kuota tiap kelas sebelum memesan.<div class="ac"><b>Acceptance:</b> detail konser menampilkan harga, kuota, dan status habis; statistik live tersedia.</div></div>
+          <div class="story"><b>US-04 · Pelanggan</b> — Sebagai pelanggan, saya ingin memesan beberapa kelas tiket dalam satu pesanan.<div class="ac"><b>Acceptance:</b> total dihitung dari harga × jumlah; kuota berkurang; pesanan ditolak bila kuota kurang atau penjualan tutup.</div></div>
+          <div class="story"><b>US-05 · Pelanggan</b> — Sebagai pelanggan, saya ingin membayar melalui QRIS/VA/e-wallet/kartu atau mengunggah bukti transfer.<div class="ac"><b>Acceptance:</b> transaksi memiliki referensi dan batas waktu; pembayaran berhasil mengubah pesanan menjadi paid dan menerbitkan tiket.</div></div>
+          <div class="story"><b>US-06 · Pelanggan</b> — Sebagai pelanggan, saya ingin melihat status pesanan dan membatalkan pesanan yang belum diverifikasi.<div class="ac"><b>Acceptance:</b> pembatalan hanya untuk pending/waiting_verification; kuota dikembalikan.</div></div>
+        </div>
+        <div>
+          <div class="story"><b>US-07 · Pelanggan</b> — Sebagai pelanggan, saya ingin membuka e-ticket ber-QR dan menyimpannya sebagai PDF/bagikan.<div class="ac"><b>Acceptance:</b> tiket hanya dapat diakses setelah paid; tiap lembar memiliki kode unik.</div></div>
+          <div class="story"><b>US-08 · Admin</b> — Sebagai admin, saya ingin melihat dashboard penjualan yang diperbarui otomatis.<div class="ac"><b>Acceptance:</b> snapshot SSE dikirim tiap 5 detik; koneksi tersambung ulang otomatis saat terputus.</div></div>
+          <div class="story"><b>US-09 · Admin</b> — Sebagai admin, saya ingin memverifikasi atau menolak pembayaran beserta catatan.<div class="ac"><b>Acceptance:</b> approve → paid + tiket dibuat; reject → kuota dikembalikan; hanya pesanan pending/waiting_verification yang dapat diproses.</div></div>
+          <div class="story"><b>US-10 · Admin</b> — Sebagai admin, saya ingin mengelola konser, kelas tiket, artis, musik, dan radio dari satu panel.<div class="ac"><b>Acceptance:</b> perubahan langsung tersimpan di database; konser dengan pesanan tidak dapat dihapus.</div></div>
+          <div class="story"><b>US-11 · Admin</b> — Sebagai admin, saya ingin meninjau pengajuan konser dari organizer.<div class="ac"><b>Acceptance:</b> pengajuan pending dapat disetujui (tayang) atau ditolak dengan catatan; keputusan tercatat siapa &amp; kapan.</div></div>
+          <div class="story"><b>US-12 · Organizer</b> — Sebagai organizer, saya ingin mengajukan konser baru dan memantau statusnya.<div class="ac"><b>Acceptance:</b> pengajuan tersimpan sebagai pending; edit mengulang review; hanya pengajuan belum disetujui yang bisa dihapus.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="s7">
+      <h2><span class="sec-no">7</span>Peta Layar &amp; Navigasi</h2>
+      <h3>7.1 Aplikasi Mobile</h3>
+      <div class="card">
+        <p><b>Bottom Tabs (4):</b> Beranda · Wishlist · Pesanan · Profil <i>(menjadi Menu saat belum login)</i></p>
+        <p><b>Stack screens:</b></p>
+        <div class="flow">
+          <span>Login</span><span>Register</span><span>ConcertDetail</span><span>TicketSelect</span><span>Checkout</span><span>PaymentGateway</span><span>ETicket</span><span>OrderDetail</span><span>PaymentOptions</span><span>EditProfile</span>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-top:10px">
+          Beranda, Wishlist, Pesanan, dan Profil berada di dalam tab utama. Detail konser dan seluruh alur transaksi
+          dibuka sebagai stack di atas tab agar pengguna dapat kembali tanpa kehilangan konteks.
+        </p>
+      </div>
+
+      <h3>7.2 Web Admin</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Route</th><th>Halaman</th><th>Fungsi Utama</th></tr></thead>
+          <tbody>
+            <tr><td><code>/login</code></td><td>Login</td><td>Autentikasi admin &amp; organizer, redirect sesuai peran.</td></tr>
+            <tr><td><code>/admin</code></td><td>Dashboard</td><td>Ringkasan penjualan realtime, analitik, prediksi sold out, pesanan terbaru.</td></tr>
+            <tr><td><code>/admin/events</code> · <code>/admin/events/[id]</code></td><td>Konser &amp; Kelas Tiket</td><td>CRUD konser, line-up, kelas tiket, kuota, musik, buka/tutup penjualan.</td></tr>
+            <tr><td><code>/admin/artists</code></td><td>Artis</td><td>CRUD penyanyi/artis beserta foto, genre, bio.</td></tr>
+            <tr><td><code>/admin/radio</code></td><td>Festivo Radio</td><td>CRUD playlist Spotify, pratinjau embed, toggle aktif.</td></tr>
+            <tr><td><code>/admin/orders</code> · <code>/admin/orders/[id]</code></td><td>Pesanan</td><td>Daftar, filter, detail, verifikasi pembayaran.</td></tr>
+            <tr><td><code>/admin/submissions</code></td><td>Pengajuan Konser</td><td>Review pengajuan organizer (menunggu/disetujui/ditolak/semua).</td></tr>
+            <tr><td><code>/organizer</code> · <code>/organizer/events</code></td><td>Portal Organizer</td><td>Ringkasan &amp; pengelolaan pengajuan konser milik organizer.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>7.3 Landing Page</h3>
+      <div class="card">
+        <div class="flow">
+          <span>Header</span><i>→</i><span>Hero + Pencarian</span><i>→</i><span>Kinetic Marquee</span><i>→</i>
+          <span>Lineup</span><i>→</i><span>Kelas Tiket + Seatmap</span><i>→</i><span>Countdown &amp; Venue</span><i>→</i>
+          <span>Festivo Radio</span><i>→</i><span>Footer</span>
+        </div>
+        <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0">
+          Landing page bersifat informasi saja — tanpa login, pemesanan, atau pembayaran. Semua konten dibaca dari
+          API publik sehingga konsisten dengan aplikasi mobile.
+        </p>
+      </div>
+    </section>
+
+    <section id="s8">
+      <h2><span class="sec-no">8</span>Requirement Non-Fungsional</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kategori</th><th>Requirement</th><th>Target / Implementasi</th></tr></thead>
+          <tbody>
+            <tr><td><b>Keamanan — Autentikasi</b></td><td>Kata sandi tidak boleh tersimpan polos</td><td>Hash bcrypt; sesi memakai JWT dengan header <code>Authorization: Bearer</code>.</td></tr>
+            <tr><td><b>Keamanan — Otorisasi</b></td><td>Setiap endpoint dibatasi sesuai peran &amp; kepemilikan data</td><td>Middleware <code>requireAuth</code>, <code>requireAdmin</code>, <code>requireOrganizer</code>, <code>requireStaff</code>; cek kepemilikan pesanan.</td></tr>
+            <tr><td><b>Keamanan — Webhook</b></td><td>Callback pembayaran tidak dapat dipalsukan</td><td>Verifikasi tanda tangan HMAC-SHA256 (<code>x-payment-signature</code>).</td></tr>
+            <tr><td><b>Keamanan — Upload</b></td><td>Batasi jenis &amp; ukuran berkas</td><td>Bukti bayar gambar maks 3 MB; audio melalui filter upload khusus.</td></tr>
+            <tr><td><b>Integritas Data</b></td><td>Kuota tidak boleh negatif/melebihi kapasitas</td><td>Transaksi database + row lock + constraint <code>CHECK (sold &lt;= quota)</code>.</td></tr>
+            <tr><td><b>Validasi</b></td><td>Input divalidasi di server dan klien</td><td><code>express-validator</code> + validasi form; pesan error per field.</td></tr>
+            <tr><td><b>Performa</b></td><td>Halaman dan API responsif</td><td>Connection pool MySQL, index pada kolom pencarian/status/tanggal, pagination daftar pesanan.</td></tr>
+            <tr><td><b>Realtime</b></td><td>Dashboard admin terbarui otomatis</td><td>SSE tiap 5 detik dengan reconnect otomatis.</td></tr>
+            <tr><td><b>Usabilitas</b></td><td>Antarmuka konsisten &amp; ramah seluler</td><td>Tema terang bersih, navigasi bawah pada mobile, state kosong/error yang jelas.</td></tr>
+            <tr><td><b>Keandalan</b></td><td>Layanan dapat dipantau</td><td>Endpoint health; error handler terpusat; envelope response seragam.</td></tr>
+            <tr><td><b>Portabilitas</b></td><td>Mudah dijalankan lokal</td><td>Script setup database + seed, konfigurasi <code>.env</code>, satu perintah <code>npm run dev</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s9">
+      <h2><span class="sec-no">9</span>Metrik Produk</h2>
+      <div class="grid3">
+        <div class="card"><h3 style="margin-top:0">Akuisisi</h3><ul><li>Jumlah pengunjung landing page</li><li>Rasio pengunjung → pendaftaran mobile</li><li>Konser dengan pengajuan organizer disetujui</li></ul></div>
+        <div class="card"><h3 style="margin-top:0">Aktivasi &amp; Konversi</h3><ul><li>Rasio katalog → detail konser</li><li>Rasio checkout → pesanan dibuat</li><li>Rasio pesanan → pembayaran lunas</li><li>Tingkat konversi (KPI dashboard admin)</li></ul></div>
+        <div class="card"><h3 style="margin-top:0">Operasional</h3><ul><li>Waktu rata-rata verifikasi pembayaran</li><li>Persentase pesanan ditolak</li><li>Akurasi prediksi sold out</li><li>Rata-rata nilai pesanan</li></ul></div>
+      </div>
+    </section>
+
+    <section id="s10">
+      <h2><span class="sec-no">10</span>Roadmap</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fase</th><th>Fokus</th><th>Cakupan Utama</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><b>Fase 1 — Fondasi</b></td><td>Penjualan inti</td><td>Auth, katalog, detail konser, pesanan, upload bukti, verifikasi admin, tiket QR, CRUD konser/kelas/artis.</td><td><span class="badge b-ok">Selesai</span></td></tr>
+            <tr><td><b>Fase 2 — Pengalaman</b></td><td>Kanal &amp; konten</td><td>Landing page, Festivo Radio, musik konser, wishlist, dashboard realtime &amp; analitik, prediksi sold out, payment gateway simulasi, portal organizer + review admin.</td><td><span class="badge b-ok">Berjalan / tersedia</span></td></tr>
+            <tr><td><b>Fase 3 — Skala</b></td><td>Produksi &amp; pertumbuhan</td><td>Provider pembayaran produksi (Midtrans/Xendit), notifikasi push/email, check-in QR venue, refund, promo/referral, sinkronisasi profil &amp; wishlist ke server.</td><td><span class="badge b-no">Rencana</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s11">
+      <h2><span class="sec-no">11</span>Dependensi &amp; Batasan</h2>
+      <div class="grid2">
+        <div class="card">
+          <h3 style="margin-top:0">Dependensi</h3>
+          <ul>
+            <li>Backend API dan database MySQL harus berjalan agar web dan mobile berfungsi.</li>
+            <li>Landing page dan mobile membaca endpoint publik yang sama.</li>
+            <li>Festivo Radio membutuhkan URL/embed Spotify yang valid.</li>
+            <li>Payment gateway membutuhkan konfigurasi provider, secret, dan base URL publik untuk webhook.</li>
+            <li>Penyimpanan file upload (bukti bayar &amp; audio) berada di folder <code>uploads</code> backend.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Batasan Saat Ini</h3>
+          <ul>
+            <li>Wishlist dan edit profil di mobile masih tersimpan lokal di perangkat.</li>
+            <li>Halaman pembayaran mobile dan gateway default merupakan simulasi (mock).</li>
+            <li>Belum ada notifikasi otomatis ketika status pesanan berubah.</li>
+            <li>Check-in QR oleh petugas venue belum tersedia.</li>
+            <li>Landing page hanya informasi, belum memiliki kanal pembelian langsung.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="s12">
+      <h2><span class="sec-no">12</span>Pertanyaan Terbuka</h2>
+      <div class="card">
+        <ol>
+          <li>Apakah wishlist dan edit profil akan dipindahkan ke server agar tersinkron antarperangkat?</li>
+          <li>Provider payment gateway mana yang akan dipakai di produksi dan bagaimana alur settlement-nya?</li>
+          <li>Apakah organizer boleh mengelola kelas tiket untuk konsernya sendiri setelah disetujui?</li>
+          <li>Bagaimana kebijakan refund dan pembatalan setelah pesanan berstatus paid?</li>
+          <li>Apakah landing page perlu tombol unduh aplikasi atau tautan langsung ke halaman pembelian?</li>
+          <li>Apakah check-in venue akan memakai aplikasi petugas terpisah atau fitur di panel admin?</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="foot">
+      PRD Festivo Ticketing · Versi 2.0 · 15 Desember 2026 · Lihat detail fungsi di
+      <a href="FRD.html" style="color:var(--teal);font-weight:700">FRD →</a>
+    </div>
+  </main>
+</div>
+</body>
+</html>

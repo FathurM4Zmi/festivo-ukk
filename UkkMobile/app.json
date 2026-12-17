@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "Festivo",
+    "slug": "festivo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/logo.png",
+    "userInterfaceStyle": "dark",
+    "scheme": "festivo",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.tiketkonser.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#08060F",
+        "foregroundImage": "./assets/logo.png"
+      },
+      "package": "com.tiketkonser.app",
+      "permissions": [
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "CAMERA"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/logo.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Izinkan akses galeri untuk mengunggah bukti pembayaran.",
+          "cameraPermission": "Izinkan akses kamera untuk memotret bukti pembayaran."
+        }
+      ],
+      "expo-font",
+      "expo-asset",
+      "expo-sharing",
+      "expo-status-bar"
+    ]
+  }
+}

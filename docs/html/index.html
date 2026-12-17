@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Festivo Docs — BRD · PRD · FRD</title>
+<style>
+  :root{
+    --ink:#141e33; --muted:#5c6b82; --paper:#edf1f8; --card:#ffffff;
+    --line:#d9e1ee; --deep:#0f1c36; --deep2:#182a4c; --teal:#2563eb;
+    --teal-soft:#e6eefd; --coral:#d9466b; --amber:#e07a2f; --amber-soft:#fdf0e2;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased;}
+  .layout{display:flex;min-height:100vh;}
+  .side{width:270px;flex:0 0 270px;background:var(--deep);color:#d6e0f0;position:sticky;top:0;
+    height:100vh;padding:28px 22px;display:flex;flex-direction:column;gap:22px;overflow:auto;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;font-weight:800;font-size:17px;}
+  .brand-name{font-family:Georgia,"Times New Roman",serif;font-size:19px;color:#fff;letter-spacing:.2px;}
+  .brand-sub{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#7f9fd6;}
+  .side-label{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#6e8cc4;margin:0 0 8px;}
+  .side a{display:block;color:#cbd8ee;text-decoration:none;padding:9px 12px;border-radius:10px;
+    font-size:14px;margin-bottom:4px;border:1px solid transparent;transition:.15s;}
+  .side a:hover{background:var(--deep2);border-color:#21426f;color:#fff;}
+  .side a.active{background:#1b3763;border-color:#2f5aa0;color:#fff;}
+  .side-note{margin-top:auto;font-size:12px;color:#8ea8d4;border-top:1px solid #223f68;padding-top:16px;}
+  .main{flex:1;padding:46px 52px 70px;max-width:1180px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;
+    letter-spacing:1.6px;text-transform:uppercase;color:var(--teal);
+    background:var(--teal-soft);padding:6px 12px;border-radius:999px;}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:44px;line-height:1.12;margin:18px 0 14px;
+    letter-spacing:-.5px;color:var(--deep);}
+  .lead{font-size:17px;color:var(--muted);max-width:760px;margin:0 0 34px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+  .doc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;
+    box-shadow:0 1px 0 rgba(22,38,34,.03);transition:.18s;}
+  .doc-card:hover{transform:translateY(-3px);border-color:#b9cdf0;box-shadow:0 14px 32px rgba(16,35,31,.09);}
+  .doc-code{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-weight:800;
+    font-size:13px;letter-spacing:.5px;}
+  .c-brd{background:#fce7ee;color:#be3455;}
+  .c-prd{background:var(--teal-soft);color:var(--teal);}
+  .c-frd{background:var(--amber-soft);color:#a55a18;}
+  .doc-card h3{font-family:Georgia,serif;font-size:21px;margin:0;color:var(--deep);}
+  .doc-card p{margin:0;font-size:14px;color:var(--muted);}
+  .doc-card .go{margin-top:6px;font-size:13px;font-weight:700;color:var(--teal);}
+  .meta-strip{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0;}
+  .chip{font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:7px 14px;color:var(--muted);}
+  .chip b{color:var(--ink);}
+  .section{margin-top:44px;}
+  .section h2{font-family:Georgia,serif;font-size:26px;margin:0 0 12px;color:var(--deep);}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13.5px;}
+  .flow span{background:var(--teal-soft);color:#1d4ed8;border-radius:10px;padding:8px 13px;font-weight:600;}
+  .flow i{color:#98a7bf;font-style:normal;font-weight:700;}
+  .foot{margin-top:54px;font-size:12.5px;color:#8492a6;border-top:1px solid var(--line);padding-top:18px;}
+  @media(max-width:900px){
+    .layout{flex-direction:column;}
+    .side{width:100%;height:auto;position:relative;flex:none;padding:20px;}
+    .side-note{display:none;}
+    .main{padding:28px 20px 50px;}
+    h1{font-size:34px;}
+  }
+  @media print{.side{display:none;} .main{padding:0;}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side">
+    <div class="brand">
+      <div class="brand-mark">FV</div>
+      <div>
+        <div class="brand-name">Festivo</div>
+        <div class="brand-sub">Product Docs</div>
+      </div>
+    </div>
+    <div>
+      <p class="side-label">Dokumen</p>
+      <a class="active" href="index.html">Ringkasan</a>
+      <a href="BRD.html">BRD — Business Requirements</a>
+      <a href="PRD.html">PRD — Product Requirements</a>
+      <a href="FRD.html">FRD — Functional Requirements</a>
+    </div>
+    <div class="side-note">
+      Paket dokumentasi produk platform pemesanan tiket konser Festivo.<br/>Versi 2.0 · Desember 2026
+    </div>
+  </aside>
+
+  <main class="main">
+    <span class="eyebrow">Dokumentasi Produk · 2026</span>
+    <h1>Platform Pemesanan Tiket Konser <span style="color:#2563eb">Festivo</span></h1>
+    <p class="lead">
+      Satu ekosistem untuk menjual, mengelola, dan menikmati tiket konser: landing page publik,
+      panel admin &amp; organizer, REST API, database MySQL, serta aplikasi mobile pelanggan.
+      Halaman ini merangkum ketiga dokumen kebutuhan dengan tampilan editorial yang terpisah dari
+      dokumentasi Markdown sebelumnya.
+    </p>
+
+    <div class="grid">
+      <a class="doc-card" href="BRD.html">
+        <div class="doc-code c-brd">BRD</div>
+        <h3>Business Requirement Document</h3>
+        <p>Mengapa platform ini dibangun: masalah bisnis, tujuan &amp; KPI, ruang lingkup, model proses, kebutuhan bisnis, risiko, dan kriteria keberhasilan.</p>
+        <span class="go">Buka dokumen →</span>
+      </a>
+      <a class="doc-card" href="PRD.html">
+        <div class="doc-code c-prd">PRD</div>
+        <h3>Product Requirement Document</h3>
+        <p>Apa yang dibangun: visi produk, persona, arsitektur, peta fitur per kanal, user stories, peta layar, metrik, dan roadmap.</p>
+        <span class="go">Buka dokumen →</span>
+      </a>
+      <a class="doc-card" href="FRD.html">
+        <div class="doc-code c-frd">FRD</div>
+        <h3>Functional Requirement Document</h3>
+        <p>Bagaimana perilakunya: detail fungsi tiap modul, alur utama &amp; alternatif, validasi, state machine, pemetaan endpoint, dan traceability.</p>
+        <span class="go">Buka dokumen →</span>
+      </a>
+    </div>
+
+    <div class="meta-strip">
+      <span class="chip">Produk: <b>Festivo Ticketing</b></span>
+      <span class="chip">Versi: <b>2.0</b></span>
+      <span class="chip">Tanggal: <b>15 Desember 2026</b></span>
+      <span class="chip">Cakupan: <b>Landing · Admin · Organizer · Mobile · API · DB</b></span>
+      <span class="chip">Status: <b>Implementasi berjalan</b></span>
+    </div>
+
+    <section class="section">
+      <h2>Ekosistem dalam satu pandangan</h2>
+      <div class="panel">
+        <div class="flow">
+          <span>Pengunjung → Landing Page</span><i>→</i>
+          <span>Pelanggan → Mobile App</span><i>→</i>
+          <span>REST API (Express)</span><i>→</i>
+          <span>MySQL</span>
+        </div>
+        <div class="flow" style="margin-top:12px">
+          <span>Organizer → Portal Pengajuan</span><i>→</i>
+          <span>Review Admin</span><i>→</i>
+          <span>Konser tayang di Mobile &amp; Landing</span>
+        </div>
+        <div class="flow" style="margin-top:12px">
+          <span>Admin → Dashboard Realtime</span><i>·</i>
+          <span>CRUD Konser · Tiket · Artis · Radio</span><i>·</i>
+          <span>Verifikasi Pembayaran</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="foot">
+      Dokumen internal proyek Festivo · disusun untuk keperluan presentasi &amp; pengembangan.
+      File BRD/PRD/FRD dapat dibuka langsung di browser tanpa server.
+    </div>
+  </main>
+</div>
+</body>
+</html>

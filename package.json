@@ -1,0 +1,20 @@
+{
+  "name": "tiket-konser-ukk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplikasi Pemesanan Tiket Konser — Landing Page (Next.js) + Admin Web (Next.js) + REST API (Express) + MySQL, siap dipakai aplikasi mobile",
+  "scripts": {
+    "setup": "npm install --prefix backend && npm install --prefix admin-web && npm install --prefix landing-web",
+    "db:setup": "npm --prefix backend run db:setup",
+    "dev:api": "npm --prefix backend run dev",
+    "dev:landing": "npm --prefix landing-web run dev",
+    "dev:web": "npm --prefix admin-web run dev",
+    "dev:mobile": "npm --prefix UkkMobile start",
+    "dev": "concurrently -n API,LANDING,ADMIN -c magenta,cyan,yellow \"npm --prefix backend run dev\" \"npm --prefix landing-web run dev\" \"npm --prefix admin-web run dev\"",
+    "build": "npm --prefix landing-web run build && npm --prefix admin-web run build",
+    "start": "concurrently -n API,LANDING,ADMIN -c magenta,cyan,yellow \"npm --prefix backend start\" \"npm --prefix landing-web start\" \"npm --prefix admin-web start\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
